@@ -1,0 +1,20 @@
+name = "choices_causal_models"
+version = "0.1.0"
+description = "Exact characterization of causal world models revealed by optimal, low-regret, and binary logit agent choices under local interventions"
+keywords = ["causal models", "identifiability", "local interventions", "optimal policies", "revealed preferences", "logit choice"]
+license = "Apache-2.0"
+defaultTargets = ["ChoicesCausalModels", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ChoicesCausalModels"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

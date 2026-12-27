@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ChoicesCausalModels.Main.two_keys_collision",
+    "ChoicesCausalModels.Main.behaviour_determines_model",
+    "ChoicesCausalModels.Main.same_behaviour_by_silent_edits",
+    "ChoicesCausalModels.Main.never_only_the_direction",
+    "ChoicesCausalModels.Main.path_test",
+    "ChoicesCausalModels.Main.local_signal_test",
+    "ChoicesCausalModels.Main.minimum_measurements",
+    "ChoicesCausalModels.Main.errors_do_not_pile_up",
+    "ChoicesCausalModels.Main.strong_arrows_survive",
+    "ChoicesCausalModels.Main.factor_two_is_needed",
+    "ChoicesCausalModels.Main.optimal_choices_show_means",
+    "ChoicesCausalModels.Main.good_choices_show_means",
+    "ChoicesCausalModels.Main.agents_reveal_their_model",
+    "ChoicesCausalModels.Main.unknown_payoff_exact",
+    "ChoicesCausalModels.Main.unknown_payoff_approximate",
+    "ChoicesCausalModels.Main.softmax_no_obs",
+    "ChoicesCausalModels.Main.softmax_pure_fails_with_obs",
+    "ChoicesCausalModels.Main.softmax_two_anchors",
+    "ChoicesCausalModels.Main.identifying_records"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

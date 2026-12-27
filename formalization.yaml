@@ -1,0 +1,416 @@
+version: v0.4
+
+project:
+  name: "Which Causal Models Give the Same Choices?"
+  description: >-
+    When an agent acts optimally, with small regret, or under a binary logit law across tasks that
+    pass each variable of a finite acyclic causal model through a map and reveal a subset of
+    observed variables, which conditional probability tables are determined? We formalize a version
+    of the Sneiderman and Novikov collisions (Example 1). We characterize behavioural equivalence
+    by single-table silent edits in any effects-first order (Theorem 2) and prove that a reversal
+    admits a third equivalent graph (Corollary 3). A variable matters exactly when some state
+    extending the situation witnesses every arrow on a path from the variable and readout
+    sensitivity at the endpoint (Theorem 6). This path test leads to
+    the least sets of extra marginal measurements for a fixed model and uniformly over all models
+    (Theorem 7). We prove a stability bound with sharp factor two and a sufficient condition for
+    arrow preservation (Theorem 8 and Proposition 9). Optimal choices identify record means for
+    an unsettled gain. Under common regret δ and a two-sided margin m for gains bounded by one, the error
+    bound is 4(1 + 1/m)δ for a known gain (Theorem 10). For unknown gains and δ < m/2,
+    calibration gives the bound 4(1 + 1/m)δ* with transferred regret δ* (Theorem 12).
+    We also prove binary logit comparisons without observations (Proposition 13),
+    pure-profile failure with observations (Example 14), two-anchor logit recovery of scaled gains
+    and augmented record means (Theorem 15), and the augmented-means identifiability criterion
+    (Corollary 16).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, cs.AI, math.OC]
+  msc2020: [62H22, 68T37]
+
+sources:
+  - title: "Which Causal Models Give the Same Choices?"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      This Lean 4 development includes the two-key illustration of an earlier three-graph
+      collision (Example 1), silent-edit behavioural equivalence and unique
+      identifiability (Theorem 2), reversal via a third graph (Corollary 3), the path test for
+      positive influence (Theorem 6), the local signal test and both minimum measurement sets
+      (Theorem 7), sharp factor-2 hybrid stability and arrow preservation across differing causal
+      orders (Theorem 8 and Proposition 9), revealed-choice bounds for optimal and low-regret
+      agents under known and unknown payoffs (Theorems 10 and 12), binary logit comparisons with
+      and without observations including pure-profile failure and two-anchor recovery
+      (Proposition 13, Example 14, and Theorem 15), and the augmented-means identifiability
+      criterion (Corollary 16). Post-draw function injections, strong behavioural equivalence, and
+      two-partition reductions follow Angluin et al. (2009). Mixture switching follows Richens and
+      Everitt (2024, Appendix C) and Anscombe and Aumann (1963). Non-accumulating one-sided
+      quotient stability with constant 4 on common binary chordless paths was previously
+      established by Seinari Research Group (MAIS-O24, Lemma 3.2). Binary shared-policy, regret,
+      and collision analyses appear in Seinari (MAIS-O23/O27/O29/O34), reports prepared for
+      Dupuy (MAIS-O23/O27/O29), Sneiderman (MAIS issue 4), Novikov with Codex (MAIS issues 6-7),
+      and Brčić (MAIS issues 24 and 31). The equal-weight anchor mixture and known-parameter
+      logit inversion follow the report prepared for Dupuy (MAIS-O29,
+      Proposition 2.1).
+  - title: "Robust agents learn causal world models"
+    authors:
+      - Jonathan Richens
+      - Tom Everitt
+    id: "ICLR 2024; arXiv:2402.10877"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Foundational work introducing the causal world-model identification problem from robust
+      agents, mixtures of local interventions, and indifference-point mean recovery (Theorems 1-2
+      and Appendix C).
+  - title: "Learning acyclic probabilistic circuits using test paths"
+    authors:
+      - Dana Angluin
+      - James Aspnes
+      - Jiang Chen
+      - David Eisenstat
+      - Lev Reyzin
+    id: "Journal of Machine Learning Research 10:1881-1911, 2009"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Closest earlier interventional framework: studies post-draw function injections, strong
+      behavioural equivalence, test paths, and reduction to two-partition functions over general
+      finite alphabets (Sections 2.5, 5.5, and 8; Lemmas 13, 15, 20, 22-23, and Corollary 24).
+  - title: "Learning a circuit by injecting values"
+    authors:
+      - Dana Angluin
+      - James Aspnes
+      - Jiang Chen
+      - Yinghua Wu
+    id: "Journal of Computer and System Sciences 75(1):60-77, 2009"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Deterministic circuit precursor relating gate-wise correctness to global behavioural
+      equivalence (Lemma 5.4).
+  - title: "Exact shape dichotomy, explicit linear margins, and depth lower bounds for causal identifiability (MAIS-O23, O24, O27, O29, O34)"
+    authors:
+      - Seinari Research Group (Talya and Sara)
+    id: "https://github.com/seinari-ai/mais-lean/tree/5ac7be196ecbc558ec1e531413f0b2d9d0c53a40 (Math for AI Safety PR 105, 2026)"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Major precedent on binary margin classes: MAIS-O24 Lemma 3.2 establishes non-accumulating
+      one-sided quotient stability with constant 4 along a common binary chordless path; MAIS-O23
+      Theorem 1 links shared optimal policies and mean responses; MAIS-O27 analyzes shared regret,
+      MAIS-O29 studies Boltzmann switching surfaces, and MAIS-O34 characterizes two-variable
+      identified sets. Theorem 8 here sharpens the constant to 2 uniformly over arbitrary finite
+      alphabets and compares models across conflicting causal orders via hybrids.
+  - title: "Do margins imply behavioral identifiability of causal models? / Estimation rates and query design for Boltzmann agents (MAIS-O23, O27, O29)"
+    authors:
+      - AI reports prepared for Taylor Dupuy
+    id: "https://github.com/tdupu/maisi-verified/tree/95084857a88f0b6b5aab9a475555acbb1c0f1bbf (Math for AI Safety issue 98, 2026)"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Public AI reports prepared for Taylor Dupuy analyzing masking, binary nonidentifiability, the regret-to-means
+      estimate (MAIS-O23, Proposition 3), shared-regret bounds (MAIS-O27), the independence
+      obstruction for pure Boltzmann queries (MAIS-O29, Proposition 6.6), and the equal-weight
+      anchor construction for known-parameter logit inversion (MAIS-O29, Proposition 2.1).
+  - title: "Exact fibers, regret geometry, and a single graph-threshold program / Three-graph behavioral collision / Noninjectivity of Boltzmann behavior"
+    authors:
+      - R. Sneiderman
+      - S. Novikov
+      - M. Brčić
+    id: "Math for AI Safety issues 4, 6, 7, 24, and 31, 2026"
+    type: other
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Prior constructions of two-variable fibers, three-graph behavioural collisions, and
+      noninjectivity of Boltzmann behaviour (direct antecedents of Example 1 and Section 7).
+  - title: "Math for AI safety: an invitation for mathematicians / MAIS-A2 agenda"
+    authors:
+      - Lionel Levine
+    id: "arXiv:2609.15289; https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A2/MAIS-A2.tex (2026)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Formulates the MAIS-A2 world-model agenda questions on replacing genericity, regret limits,
+      and characterizing the identified set (Questions and Problems 4.1, 4.2, 4.6, 4.8, and 5.2).
+  - title: "Identifiability of dynamical networks with partial node measurements"
+    authors:
+      - Julien M. Hendrickx
+      - Michel Gevers
+      - Alexandre S. Bazanella
+    id: "arXiv:1803.05885, 2018"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Partial node measurement identifiability criterion for linear dynamical trees, compared against Theorem 7."
+  - title: "Nonlinear network identifiability with full excitations"
+    authors:
+      - Renato Vizuete
+      - Julien M. Hendrickx
+    id: "arXiv:2405.07636v3, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Sink measurement criterion for fully excited acyclic nonlinear additive networks, compared against Theorem 7."
+  - title: "A definition of subjective probability"
+    authors:
+      - F. J. Anscombe
+      - R. J. Aumann
+    id: "Annals of Mathematical Statistics 34(1):199-205, 1963"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Classical objective-lottery calibration of utilities and probabilities (Section 2),
+      underlying the mixture-switching reduction in Theorem 10.
+  - title: "Conditional logit analysis of qualitative choice behavior"
+    authors:
+      - Daniel McFadden
+    id: "Frontiers in Econometrics, Academic Press, pp. 105-142, 1974"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Conditional logit response model studied in Proposition 13, Example 14, and Theorem 15."
+  - title: "Algorithms for inverse reinforcement learning"
+    authors:
+      - Andrew Y. Ng
+      - Stuart Russell
+    id: "Proceedings of the 17th International Conference on Machine Learning, pp. 663-670, 2000"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Foundational reward-identifiability characterization in inverse reinforcement learning, background to Theorem 12."
+  - title: "Towards resolving unidentifiability in inverse reinforcement learning"
+    authors:
+      - Kareem Amin
+      - Satinder Singh
+    id: "arXiv:1601.06569, 2016"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reward identification by varying environments (Theorems 3-4), background to Theorem 12."
+  - title: "Invariance in policy optimisation and partial identifiability in reward learning"
+    authors:
+      - Joar M. V. Skalse
+      - Matthew Farrugia-Roberts
+      - Stuart Russell
+      - Alessandro Abate
+      - Adam Gleave
+    id: "Proceedings of Machine Learning Research 202:32033-32058, 2023"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Partial identifiability framework for Boltzmann and optimal reward learning, background to Section 7."
+  - title: "Agent incentives: a causal perspective"
+    authors:
+      - Tom Everitt
+      - Ryan Carey
+      - Eric D. Langlois
+      - Pedro A. Ortega
+      - Shane Legg
+    id: "Proceedings of the AAAI Conference on Artificial Intelligence 35(13):11487-11495, 2021"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Causal influence diagram framework for agent decision problems."
+  - title: "Causality: Models, Reasoning, and Inference"
+    authors:
+      - Judea Pearl
+    id: "Cambridge University Press, 2nd ed., 2009"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Standard structural causal model framework."
+
+related_formalizations:
+  - id: "https://github.com/seinari-ai/mais-lean/tree/5ac7be196ecbc558ec1e531413f0b2d9d0c53a40"
+    relationship: independent
+    note: >-
+      Independent Lean 4 formalizations by Seinari Research Group (Talya and Sara) addressing
+      MAIS-O23, MAIS-O24, MAIS-O27, MAIS-O29, and MAIS-O34 on binary margin classes, including a
+      one-sided constant-4 quotient stability bound on common binary chordless paths. This
+      repository is developed independently from scratch on Mathlib with no adapted or vendored
+      third-party Lean code; Challenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states all nineteen principal theorems, propositions, corollaries, and examples
+    of the manuscript using only Mathlib imports: the two-key three-graph collision (Example 1),
+    unique identifiability and silent-edit behavioural equivalence (Theorem 2), reversal via a
+    third equivalent graph (Corollary 3), the path test for positive influence (Theorem 6), the local
+    signal test and both minimum measurement sets (Theorem 7), non-accumulating effects-first 2η
+    stability, direct row bounds, and preservation of strong arrows (Theorem 8), sharpness of the
+    factor 2 on two Boolean variables (Proposition 9), exact and approximate recovery of readout
+    means plus the combined optimal and low-regret agent characterization (Theorem 10), exact and
+    approximate calibration with unknown payoffs (Theorem 12), binary logit comparison without
+    observations (Proposition 13), pure-profile logit failure with observations (Example 14),
+    two-anchor logit recovery of scaled gains and augmented means (Theorem 15), and the
+    augmented-means identifiability criterion (Corollary 16). Example 11 is also proved in
+    ChoicesCausalModels/Causal/WorldModels/Examples/TwoKeys.lean.
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Ryan Saklad directed the work of Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon, which
+        produced most of the proofs and formalizations. Lean 4 checked all formal proofs against
+        Mathlib.
+  notes: >-
+    Ryan Saklad directed the work of Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon, which
+    produced most of the arguments, Lean 4 proofs, and exposition.
+
+fidelity:
+  divergences: >-
+    All variables have finite index set ι and finite state types A i. The payoff gain g is a
+    real-valued function of the full state; tasks mix arbitrary per-variable maps s i : A i → A i
+    and reveal subsets shown ⊆ O. Silent edits and stability bounds compare conditional probability
+    rows in total variation distance (half the L1 norm). Positive influence is stated via a
+    witnessing difference rather than a maximum, which is equivalent for the finite nonempty
+    readout families in the manuscript. Nontriviality of each alphabet A i is assumed only in the
+    unique-identifiability statements where redrawing a row requires two distinct values. In
+    Theorem 12 (unknown_payoff_exact), Lean orients the positive proportionality scalar as
+    g' = c * g rather than g = c * g', which is equivalent via c⁻¹. In binary logit policies, an
+    impossible record has conditional mean 0 / 0 = 0 in Lean, yielding Real.sigmoid 0 = 1 / 2 as
+    specified in the manuscript. In Proposition 13 (softmax_no_obs), the mixed-task implication
+    follows from softmax_two_anchors at O = ∅ (or linearity of expectation), and in Corollary 16
+    (identifying_records) the logit-experiment clause follows by combining identifying_records
+    with softmax_two_anchors; similarly, equal-regret transfer for every policy when readout means
+    agree (Theorem 10) is proved directly as TableSystem.RegretAtMost.of_close in
+    ChoicesCausalModels/Causal/WorldModels/Choices.lean.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: ChoicesCausalModels.Main
+  statements:
+    - source: "Example 1 (Two keys)"
+      lean: ChoicesCausalModels.Main.two_keys_collision
+      module: Solution
+      status: proved
+      note: "Three explicit strictly positive two-bit models with distinct minimal graphs (0 → 1, edgeless, 1 → 0) share identical readout means and policy regret under the two-keys payoff."
+    - source: "Theorem 2 (Unique identifiability criterion)"
+      lean: ChoicesCausalModels.Main.behaviour_determines_model
+      module: Solution
+      status: proved
+      note: "With nontrivial alphabets, no other acyclic model has the same readout means iff every variable matters in every situation."
+    - source: "Theorem 2 (Equivalence by single-table changes)"
+      lean: ChoicesCausalModels.Main.same_behaviour_by_silent_edits
+      module: Solution
+      status: proved
+      note: "Two models have identical behaviour iff linked by one silent edit per variable in any effects-first order."
+    - source: "Corollary 3 (A reversal admits a third graph)"
+      lean: ChoicesCausalModels.Main.never_only_the_direction
+      module: Solution
+      status: proved
+      note: "If equivalent models have opposite reachability between distinct variables i and k, some equivalent model has neither reachability relation."
+    - source: "Theorem 6 (One state for the whole path)"
+      lean: ChoicesCausalModels.Main.path_test
+      module: Solution
+      status: proved
+      note: "A variable matters in a situation iff some state in that situation admits an acting causal path to a readout-sensitive variable."
+    - source: "Theorem 7(a) (Local signal test)"
+      lean: ChoicesCausalModels.Main.local_signal_test
+      module: Solution
+      status: proved
+      note: "With nontrivial alphabets, M is uniquely determined by H iff every situation of every variable extends to a state with direct sensitivity or an acting outgoing arrow."
+    - source: "Theorem 7(b)-(c) (Minimum measurements)"
+      lean: ChoicesCausalModels.Main.minimum_measurements
+      module: Solution
+      status: proved
+      note: "Unique least sets of extra marginal measurements: M.neededMarginals H for a fixed model M, and flatCoordinates H uniformly over all acyclic models."
+    - source: "Theorem 8(a) (Stability along effects-first edits)"
+      lean: ChoicesCausalModels.Main.errors_do_not_pile_up
+      module: Solution
+      status: proved
+      note: "Behavioural closeness within η gives a row bound of 2η divided by the current positive influence in every effects-first order."
+    - source: "Theorem 8(b)-(c) (Direct bounds and preservation of arrows)"
+      lean: ChoicesCausalModels.Main.strong_arrows_survive
+      module: Solution
+      status: proved
+      note: >-
+        Direct row bounds hold at j if no parent of j in N is reachable from j in M.
+        Suppose every arrow i → j of M has two states differing only at i, with positive
+        influences c and c′ of j in M and total variation between the two rows of j
+        exceeding 2η/c + 2η/c′. Then all original arrows survive and all direct row bounds hold.
+    - source: "Proposition 9 (Sharp factor)"
+      lean: ChoicesCausalModels.Main.factor_two_is_needed
+      module: Solution
+      status: proved
+      note: "Every factor strictly below 2 fails on two Boolean variables in every variable ordering."
+    - source: "Theorem 10 (Optimal choices recover readout means)"
+      lean: ChoicesCausalModels.Main.optimal_choices_show_means
+      module: Solution
+      status: proved
+      note: "Under unsettled gains, two models share an optimal policy iff they agree on all record readout means."
+    - source: "Theorem 10 (Low-regret choices recover approximate means)"
+      lean: ChoicesCausalModels.Main.good_choices_show_means
+      module: Solution
+      status: proved
+      note: "Under |g| ≤ 1 unsettled by margin m > 0, a shared δ-regret policy implies closeness within 4(1 + 1/m)δ."
+    - source: "Theorem 10, combining Theorems 2 and 8 (Agent identifiability and stability)"
+      lean: ChoicesCausalModels.Main.agents_reveal_their_model
+      module: Solution
+      status: proved
+      note: "Combines the exact identifiability criterion with Theorem 8 at η = 4(1 + 1/m)δ for a common policy of regret at most δ under a bounded gain unsettled by m."
+    - source: "Theorem 12 (Calibration by a common optimal policy, exact)"
+      lean: ChoicesCausalModels.Main.unknown_payoff_exact
+      module: Solution
+      status: proved
+      note: "One-sided gains admit a universal constant optimizer. Two unsettled gains share an optimal policy iff they are positively proportional and the models are behaviourally equivalent under g."
+    - source: "Theorem 12 (Calibration by a common low-regret policy, approximate)"
+      lean: ChoicesCausalModels.Main.unknown_payoff_approximate
+      module: Solution
+      status: proved
+      note: >-
+        For |g|, |g'| ≤ 1 both unsettled by m ∈ (0, 1] and common regret δ < m/2, set
+        C = (1+2δ)/(m−2δ) and e = (1+1/m)(1+√C)²δ. Some c ∈ [1/C,C] gives |g−cg'| ≤ e.
+        The transferred regret δ* = max(δ, cδ+e) yields readout error at most 4(1+1/m)δ*
+        and the corresponding stability bounds of Theorem 8.
+    - source: "Proposition 13 (No observations)"
+      lean: ChoicesCausalModels.Main.softmax_no_obs
+      module: Solution
+      status: proved
+      note: "With O = ∅ and positive inverse temperatures, pure-profile logit responses identify β g and readout means. Bounded gains and temperatures give quantitative error bounds."
+    - source: "Example 14 (Why a record can hide its own probability)"
+      lean: ChoicesCausalModels.Main.softmax_pure_fails_with_obs
+      module: Solution
+      status: proved
+      note: "Two-bit models with O = {0} and g(x, y) = 2y - 1 share all positive-probability records and pure-task logit probabilities at every β while disagreeing on readouts g O."
+    - source: "Theorem 15 (Two anchors)"
+      lean: ChoicesCausalModels.Main.softmax_two_anchors
+      module: Solution
+      status: proved
+      note: >-
+        With anchor spread Δ > 0, deterministic calibration and two 50/50 anchor mixtures per
+        profile and completed record recover β g and augmented means. For gains bounded by one,
+        inverse temperatures satisfying 0 < β, β′ ≤ B, and test error ε, the scaled-gain error is at most
+        γ = 4 cosh²(B/2) ε. The augmented-means error is at most 16γ/(Δβ), or 8γ/(Δβ) for common parameters.
+    - source: "Corollary 16 (Which records identify the model?)"
+      lean: ChoicesCausalModels.Main.identifying_records
+      module: Solution
+      status: proved
+      note: "Augmented record means readoutsPlus g O uniquely identify M among all acyclic models iff M.neededMarginals {g} ⊆ O."
